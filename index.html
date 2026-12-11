@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preemptive Priority Dispatch System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>IT Helpdesk Dispatch System</h1>
+        <div class="clock-box">System Clock: <span id="clock">0</span> mins</div>
+    </header>
+
+    <div class="container">
+        <!-- Left Panel: Form -->
+        <div class="panel">
+            <h2>Submit New Ticket</h2>
+            <label>Task Name / Issue</label>
+            <input type="text" id="taskName" placeholder="e.g., Server Down">
+            
+            <label>Priority Level</label>
+            <select id="taskPriority">
+                <option value="1">P1 - Emergency (Highest)</option>
+                <option value="2">P2 - Urgent</option>
+                <option value="3" selected>P3 - Normal (Lowest)</option>
+            </select>
+            
+            <label>Estimated Time (Minutes)</label>
+            <input type="number" id="taskTime" value="10" min="1">
+            
+            <button class="btn-primary" onclick="addTicket()">Submit Request</button>
+            <button class="btn-secondary" onclick="tick()">⏭ Advance 1 Minute</button>
+            <button class="btn-danger" onclick="location.reload()">Reset Simulation</button>
+        </div>
+
+        <!-- Middle Panel: Running & Queue -->
+        <div class="panel">
+            <h2>Technician Status</h2>
+            <div id="runningArea" class="idle">Idle - Waiting for tasks...</div>
+
+            <h2 style="margin-top: 20px;">Waiting Queue</h2>
+            <div id="queueArea">
+                <p class="empty-text">Queue is empty.</p>
+            </div>
+        </div>
+
+        <!-- Right Panel: System Log -->
+        <div class="panel">
+            <h2>Event Audit Log</h2>
+            <div id="logArea" class="log-box">
+                <div class="log-entry">[System] Initialized...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
